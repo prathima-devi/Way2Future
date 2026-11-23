@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Companies - WAY 2 FUTURE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="home-body">
+  <div class="layout">
+    <aside id="appSidebar" class="sidebar"></aside>
+
+    <main class="main-content">
+      <div id="companyListView">
+        <h1>Companies</h1>
+        <p class="subtitle">Browse companies, their current vacancies and the requirements to apply.</p>
+
+        <div class="content-card filter-card">
+          <label for="companySearch">Search companies or roles</label>
+          <input id="companySearch" type="search" placeholder="Try: Infosys, developer, intern...">
+        </div>
+
+        <div id="companyList" class="company-grid"><p class="muted">Loading companies...</p></div>
+      </div>
+
+      <div id="companyDetailView" class="hidden">
+        <button class="secondary-btn back-btn" onclick="showCompanyList()">← All companies</button>
+        <div id="companyDetail"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="api.js"></script>
+  <script src="companies.js"></script>
+</body>
+</html>

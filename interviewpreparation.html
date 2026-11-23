@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interview Preparation - WAY 2 FUTURE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="home-body">
+  <div class="layout">
+    <aside id="appSidebar" class="sidebar"></aside>
+
+    <main class="main-content">
+      <h1>Interview Preparation</h1>
+      <p class="subtitle">Study the key interview features from uploaded notes and practise company-wise questions.</p>
+
+      <!-- UPLOADED PDF NOTES -->
+      <section class="content-card">
+        <h2>Interview Notes (PDF)</h2>
+        <p class="muted">These notes are uploaded by the administrator. Click a note to open the PDF.</p>
+        <div id="notesList" class="note-grid"><p class="muted">Loading notes...</p></div>
+      </section>
+
+      <!-- QUESTION BANK -->
+      <section class="content-card">
+        <div class="section-head">
+          <h2>Question Bank</h2>
+          <span id="questionCount" class="muted">0 questions</span>
+        </div>
+
+        <div class="filter-row">
+          <input id="questionSearch" type="search" placeholder="Search questions, answers or companies...">
+          <select id="questionCompany"><option value="all">All companies</option></select>
+          <select id="questionCategory">
+            <option value="all">All categories</option>
+          </select>
+        </div>
+
+        <div id="questionList" class="question-list"><p class="muted">Loading questions...</p></div>
+      </section>
+
+      <!-- ASK A DOUBT -->
+      <section class="content-card">
+        <h2>Ask an interview doubt</h2>
+        <p class="muted">Ask any interview question — HR, behavioural, technical, projects or nerves. It goes straight to your admin, who will reply under Ask Admin.</p>
+        <form data-doubt-form class="doubt-form">
+          <label class="hidden" for="interviewDoubtInput">Your interview question</label>
+          <textarea id="interviewDoubtInput" data-doubt-input rows="3" maxlength="2000"
+                    placeholder="e.g. How should I introduce myself in an interview?"></textarea>
+          <div class="doubt-compose-foot">
+            <p data-doubt-note class="muted small hidden"></p>
+            <button type="submit" class="primary-btn">Send to admin</button>
+          </div>
+        </form>
+        <p class="muted small"><a href="doubts.html">View my doubts and admin replies →</a></p>
+      </section>
+    </main>
+  </div>
+
+  <script src="api.js"></script>
+  <script src="doubts.js"></script>
+  <script src="interview.js"></script>
+</body>
+</html>

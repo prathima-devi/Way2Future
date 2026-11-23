@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ask your admin any doubt and read the reply.">
+  <title>Ask Admin - WAY 2 FUTURE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="home-body">
+  <div class="layout">
+    <aside id="appSidebar" class="sidebar"></aside>
+
+    <main class="main-content">
+      <h1>Ask the Admin</h1>
+      <p class="subtitle">Have a doubt about careers, courses, interviews, companies or anything else? Write it below. Your admin will read it and reply here.</p>
+
+      <section class="content-card doubt-compose">
+        <span class="cp-eyebrow">YOUR QUESTION</span>
+        <h2>What would you like to ask?</h2>
+        <form data-doubt-form class="doubt-form">
+          <label class="hidden" for="doubtInput">Your question</label>
+          <textarea id="doubtInput" data-doubt-input rows="4"
+                    maxlength="2000"
+                    placeholder="Type your doubt or question here. Be as specific as you can..."></textarea>
+          <div class="doubt-compose-foot">
+            <p data-doubt-note class="muted small hidden"></p>
+            <button type="submit" class="primary-btn">Send to admin</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="doubt-list-section">
+        <div class="doubt-list-head">
+          <h2>My doubts</h2>
+          <span id="doubtCount" class="muted small"></span>
+        </div>
+        <div id="doubtList" class="doubt-list">
+          <p class="muted">Loading your questions...</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="api.js"></script>
+  <script src="doubts.js"></script>
+  <script>
+  let doubtList = [];
+
+  function doubtCard(item) {
+    const answered = item.status === "replied" && item.admin_reply;
+    return `
+      <article class="content-card doubt-card${answered ? " answered" : ""}">
+        <div class="doubt-card-head">
+          <span class="path-badge ${answered ? "doubt-badge-replied" : "doubt-badge-pending"}">
+            ${answered ? "Answered" : "Awaiting reply"}
+          </span>
+          <span class="muted small">${formatDate(item.created_at)}</span>
+        </div>
+        <h3>${escapeHtml(item.question)}</h3>
+        ${answered ? `
+          <div class="doubt-reply">
+            <strong>Admin reply${item.replied_by_name ? " · " + escapeHtml(item.replied_by_name) : ""}</strong>
+            <p>${escapeHtml(item.admin_reply)}</p>
+            <span class="muted small">${formatDate(item.replied_at)}</span>
+          </div>` : `
+          <p class="muted small">Your admin has not replied yet. You can check back here any time.</p>`}
+      </article>`;
+  }
+
+  async function loadDoubts() {
+    const holder = document.getElementById("doubtList");
+    try {
+      doubtList = await api.get("/api/doubts");
+      document.getElementById("doubtCount").textContent =
+        doubtList.length + (doubtList.length === 1 ? " question" : " questions");
+      holder.innerHTML = doubtList.length
+        ? doubtList.map(doubtCard).join("")
+        : emptyState("You have not asked anything yet. Use the box above to send your first question to the admin.");
+    } catch (error) {
+      holder.innerHTML = emptyState(error.message);
+    }
+  }
+
+  function onDoubtSubmitted() {
+    loadDoubts();
+  }
+
+  document.addEventListener("DOMContentLoaded", async () => {
+    const user = await Session.require();
+    if (!user) return;
+    renderAppShell("doubts");
+    loadDoubts();
+  });
+  </script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel - WAY 2 FUTURE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="home-body">
+  <div class="layout">
+    <aside id="appSidebar" class="sidebar"></aside>
+
+    <main class="main-content admin-main">
+      <div class="admin-heading">
+        <div>
+          <h1>Admin Panel</h1>
+          <p class="subtitle">Upload and manage all content shown to users.</p>
+        </div>
+        <span id="adminWelcome" class="admin-welcome"></span>
+      </div>
+
+      <div id="dashboardCards" class="stat-grid"></div>
+
+      <div class="admin-tabs" role="tablist">
+        <button class="admin-tab active" data-tab="notes" onclick="switchTab('notes')">📕 PDF Notes</button>
+        <button class="admin-tab" data-tab="questions" onclick="switchTab('questions')">❓ Questions</button>
+        <button class="admin-tab" data-tab="companies" onclick="switchTab('companies')">🏢 Companies</button>
+        <button class="admin-tab" data-tab="jobs" onclick="switchTab('jobs')">💼 Vacancies</button>
+        <button class="admin-tab" data-tab="paths" onclick="switchTab('paths')">🧭 Career Paths</button>
+        <button class="admin-tab" data-tab="doubts" onclick="switchTab('doubts')">💬 User Doubts</button>
+      </div>
+
+      <!-- NOTES -->
+      <section id="tab-notes" class="admin-tab-panel active-panel">
+        <div class="content-card">
+          <h2>Upload interview notes (PDF)</h2>
+          <form id="noteForm" class="admin-form">
+            <label for="noteTitle">Title</label>
+            <input id="noteTitle" type="text" placeholder="e.g. Key features for technical interviews" required>
+
+            <label for="noteDescription">Description</label>
+            <textarea id="noteDescription" rows="2" placeholder="What does this PDF contain?"></textarea>
+
+            <label for="noteFile">PDF file</label>
+            <input id="noteFile" type="file" accept="application/pdf,.pdf" required>
+
+            <button type="submit" class="primary-btn">Upload PDF</button>
+          </form>
+        </div>
+        <div class="content-card">
+          <h2>Uploaded notes</h2>
+          <div id="adminNotes" class="admin-list"></div>
+        </div>
+      </section>
+
+      <!-- QUESTIONS -->
+      <section id="tab-questions" class="admin-tab-panel">
+        <div class="content-card">
+          <h2>Add an interview question</h2>
+          <form id="questionForm" class="admin-form">
+            <div class="form-grid">
+              <div>
+                <label for="qCompany">Company</label>
+                <input id="qCompany" type="text" list="companyNames" placeholder="e.g. Infosys" required>
+                <datalist id="companyNames"></datalist>
+                <p class="muted small">Type any company. A new name is saved to the Companies list automatically.</p>
+              </div>
+              <div>
+                <label for="qCategory">Category</label>
+                <input id="qCategory" type="text" list="categoryOptions" value="hr"
+                       placeholder="e.g. technical, HR, aptitude">
+                <datalist id="categoryOptions">
+                  <option value="hr"></option>
+                  <option value="behavioral"></option>
+                  <option value="technical"></option>
+                  <option value="closing"></option>
+                  <option value="other"></option>
+                </datalist>
+              </div>
+            </div>
+            <label for="qText">Question</label>
+            <textarea id="qText" rows="2" placeholder="How does the company ask this question?" required></textarea>
+
+            <label for="qAnswer">Answer / guidance</label>
+            <textarea id="qAnswer" rows="3" placeholder="A good way to answer it"></textarea>
+
+            <label for="qDifficulty">Difficulty</label>
+            <input id="qDifficulty" type="text" list="difficultyOptions" value="Easy"
+                   placeholder="e.g. Easy, Hard, Very Hard">
+            <datalist id="difficultyOptions">
+              <option value="Easy"></option>
+              <option value="Medium"></option>
+              <option value="Hard"></option>
+            </datalist>
+
+            <button type="submit" class="primary-btn">Add Question</button>
+          </form>
+        </div>
+        <div class="content-card">
+          <h2>Question bank</h2>
+          <div id="adminQuestions" class="admin-list"></div>
+        </div>
+      </section>
+
+      <!-- COMPANIES -->
+      <section id="tab-companies" class="admin-tab-panel">
+        <div class="content-card">
+          <h2>Add a company</h2>
+          <form id="companyForm" class="admin-form">
+            <div class="form-grid">
+              <div>
+                <label for="cName">Company name</label>
+                <input id="cName" type="text" placeholder="e.g. Accenture" required>
+              </div>
+              <div>
+                <label for="cIndustry">Industry</label>
+                <input id="cIndustry" type="text" placeholder="e.g. Information Technology">
+              </div>
+            </div>
+            <label for="cDescription">About the company</label>
+            <textarea id="cDescription" rows="3" placeholder="Short description shown to users"></textarea>
+            <div class="form-grid">
+              <div>
+                <label for="cLocation">Headquarters</label>
+                <input id="cLocation" type="text" placeholder="e.g. Bengaluru, India">
+              </div>
+              <div>
+                <label for="cWebsite">Website</label>
+                <input id="cWebsite" type="url" placeholder="https://example.com">
+              </div>
+            </div>
+            <button type="submit" class="primary-btn">Add Company</button>
+          </form>
+        </div>
+        <div class="content-card">
+          <h2>Companies</h2>
+          <div id="adminCompanies" class="admin-list"></div>
+        </div>
+      </section>
+
+      <!-- JOBS -->
+      <section id="tab-jobs" class="admin-tab-panel">
+        <div class="content-card">
+          <h2>Add a job vacancy</h2>
+          <form id="jobForm" class="admin-form">
+            <label for="jCompany">Company</label>
+            <input id="jCompany" type="text" list="companyNames" required
+                   placeholder="Type a company name (new ones are added automatically)">
+            <p class="muted small">You can type any company, including one that is not in the list yet.</p>
+
+            <label for="jTitle">Job title</label>
+            <input id="jTitle" type="text" placeholder="e.g. Software Engineer" required>
+
+            <div class="form-grid">
+              <div>
+                <label for="jLocation">Location</label>
+                <input id="jLocation" type="text" placeholder="e.g. Hyderabad">
+              </div>
+              <div>
+                <label for="jType">Job type</label>
+                <input id="jType" type="text" list="jobTypeOptions" value="Full-time"
+                       placeholder="e.g. Full-time, Internship, Remote">
+                <datalist id="jobTypeOptions">
+                  <option value="Full-time"></option>
+                  <option value="Internship"></option>
+                  <option value="Part-time"></option>
+                  <option value="Contract"></option>
+                </datalist>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div>
+                <label for="jExperience">Experience</label>
+                <input id="jExperience" type="text" placeholder="e.g. 0 - 1 year">
+              </div>
+              <div>
+                <label for="jSalary">Salary / package</label>
+                <input id="jSalary" type="text" placeholder="e.g. As per company policy">
+              </div>
+            </div>
+
+            <label for="jDescription">Role description</label>
+            <textarea id="jDescription" rows="2" placeholder="What will the person do?"></textarea>
+
+            <label for="jRequirements">Requirements to apply</label>
+            <textarea id="jRequirements" rows="3" placeholder="Eligibility, skills, percentage, etc." required></textarea>
+
+            <button type="submit" class="primary-btn">Add Vacancy</button>
+          </form>
+        </div>
+        <div class="content-card">
+          <h2>Posted vacancies</h2>
+          <div id="adminJobs" class="admin-list"></div>
+        </div>
+      </section>
+
+      <!-- PATHS -->
+      <section id="tab-paths" class="admin-tab-panel">
+        <div class="content-card">
+          <h2>Add a career path</h2>
+          <p class="muted">Add guidance for any class, course or stream. For a role (Student, Professor, POC, Working Professional or any role you choose), set Stage to <strong>Role guide</strong> and put the role in the first field. Use aliases so users can find it with short names too.</p>
+          <form id="pathAdminForm" class="admin-form">
+            <div class="form-grid">
+              <div>
+                <label for="pField">Class / course / study level</label>
+                <input id="pField" type="text" placeholder="e.g. 10th, PU, Engineering, B.Com, Nursing" required>
+              </div>
+              <div>
+                <label for="pLevel">Stage (optional)</label>
+                <input id="pLevel" type="text" list="stageOptions"
+                       placeholder="e.g. School, PU, Degree, Role guide">
+                <datalist id="stageOptions">
+                  <option value="Role guide"></option>
+                  <option value="School"></option>
+                  <option value="Pre-university / Higher secondary"></option>
+                  <option value="Degree / Undergraduate"></option>
+                  <option value="Diploma"></option>
+                </datalist>
+              </div>
+              <div>
+                <label for="pAliases">Other names / keywords (optional)</label>
+                <input id="pAliases" type="text" placeholder="e.g. 10th, tenth, class 10, sslc">
+              </div>
+              <div>
+                <label for="pRole">Target role (optional)</label>
+                <input id="pRole" type="text" placeholder="e.g. Software Developer">
+              </div>
+            </div>
+            <label for="pTitle">Path title</label>
+            <input id="pTitle" type="text" placeholder="e.g. Software Developer Path" required>
+
+            <label for="pDescription">Description</label>
+            <textarea id="pDescription" rows="2" placeholder="Who is this path for?"></textarea>
+
+            <label for="pSteps">Steps (one per line)</label>
+            <textarea id="pSteps" rows="6" placeholder="Learn the fundamentals&#10;Build two projects&#10;Apply for internships"></textarea>
+
+            <button type="submit" class="primary-btn">Add Career Path</button>
+          </form>
+        </div>
+        <div class="content-card">
+          <h2>Career paths</h2>
+          <div id="adminPaths" class="admin-list"></div>
+        </div>
+      </section>
+
+      <!-- USER DOUBTS -->
+      <section id="tab-doubts" class="admin-tab-panel">
+        <div class="content-card">
+          <h2>Questions sent by users</h2>
+          <p class="muted">Unanswered questions appear first. Write a reply and send it — the user will see it under Ask Admin.</p>
+          <div id="adminDoubts" class="admin-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="api.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

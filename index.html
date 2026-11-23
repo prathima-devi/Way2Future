@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WAY 2 FUTURE - Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-body">
+
+  <div class="auth-container">
+
+    <div class="brand-logo">
+      <svg viewBox="0 0 320 110" class="rocket-cloud-logo">
+        <path d="M20 76 Q100 5 180 65" class="flight-path"/>
+        <g class="paper-rocket">
+          <path d="M35 60 L105 15 L82 78 L65 57 Z"
+                fill="#fff" stroke="#1456a8" stroke-width="3"/>
+          <path d="M35 60 L105 15 L65 57 Z"
+                fill="#dceeff" stroke="#1456a8" stroke-width="2"/>
+          <path d="M65 57 L82 78 L105 15 Z"
+                fill="#f05b5b" stroke="#1456a8" stroke-width="2"/>
+          <path d="M65 57 L55 82 L70 67"
+                fill="#2688e8" stroke="#1456a8" stroke-width="2"/>
+        </g>
+        <path d="M220 76 C198 76 193 52 211 43
+          C214 19 250 15 262 38
+          C282 30 300 46 295 65
+          C292 75 283 79 270 79 Z"
+          fill="#fff" stroke="#65aef0" stroke-width="4"/>
+      </svg>
+      <h1>WAY 2 FUTURE</h1>
+      <p>Explore • Learn • Grow</p>
+    </div>
+
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button type="button" id="showSignup" class="tab-btn active"
+                onclick="showForm('signup')">Create Account</button>
+        <button type="button" id="showLogin" class="tab-btn"
+                onclick="showForm('login')">Login</button>
+      </div>
+
+      <form id="signupForm">
+        <h2>Create Your Account</h2>
+
+        <label>Username</label>
+        <input type="text" id="createUsername"
+               placeholder="Enter your username" required>
+
+        <label>Email ID</label>
+        <input type="email" id="createEmail"
+               placeholder="Enter your email" required>
+
+        <label>Create Password</label>
+        <input type="password" id="createPassword"
+               placeholder="Create a password" required>
+
+        <label>Your class / course / study level</label>
+        <input type="text" id="createField" list="signupFieldOptions"
+               placeholder="e.g. 10th, PU, Engineering, Computer Science, B.Com">
+        <datalist id="signupFieldOptions">
+          <option value="10th"></option>
+          <option value="PU / 12th"></option>
+          <option value="Engineering / B.Tech"></option>
+          <option value="Computer Science / IT"></option>
+          <option value="Commerce / B.Com"></option>
+          <option value="Nursing"></option>
+        </datalist>
+
+        <label>Your role (type any role)</label>
+        <input type="text" id="createRole" list="roleOptions"
+               placeholder="e.g. Student, Professor, Working Professional" required>
+        <datalist id="roleOptions">
+          <option value="Student"></option>
+          <option value="Professor"></option>
+          <option value="Teacher / Faculty"></option>
+          <option value="POC / Point of Contact"></option>
+          <option value="Working Professional"></option>
+          <option value="Engineering Graduate"></option>
+          <option value="Research Scholar"></option>
+        </datalist>
+        <p class="muted small">We use your role and class to show the right career topics on the Career Path page.</p>
+
+        <button type="submit" class="primary-btn">Create Account</button>
+      </form>
+
+      <form id="loginForm" class="hidden">
+        <h2>Welcome Back!</h2>
+
+        <label>Username or Email ID</label>
+        <input type="text" id="loginIdentity"
+               placeholder="Enter username or email" required>
+
+        <label>Password</label>
+        <input type="password" id="loginPassword"
+               placeholder="Enter your password" required>
+
+        <button type="submit" class="primary-btn">Login</button>
+      </form>
+
+      <p id="authMessage" class="message"></p>
+    </div>
+
+    <div class="demo-credentials">
+      <strong>Demo accounts</strong>
+      <p>Admin: admin@way2future.com / admin123</p>
+      <p>User: user@way2future.com / user123</p>
+    </div>
+
+  </div>
+
+  <script src="api.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

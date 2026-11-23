@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Career Path - WAY 2 FUTURE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="home-body">
+  <div class="layout">
+    <aside id="appSidebar" class="sidebar"></aside>
+
+    <main class="main-content">
+      <h1>Career Path Finder</h1>
+      <p class="subtitle">Tell us what you are doing now and which skills or habits interest you. We will show the next steps and future paths your admin has added.</p>
+
+      <!-- TWO QUESTIONS -->
+      <section class="cp-search-section">
+        <div class="content-card cp-search-card">
+          <span class="cp-eyebrow">TWO QUICK QUESTIONS</span>
+          <h2>Let's find your next steps</h2>
+          <form id="pathForm">
+            <div class="cp-question">
+              <label for="roleInput"><span class="cp-qnum">1</span> What are you doing right now?</label>
+              <input id="roleInput" type="text" list="roleOptions" required
+                     placeholder="e.g. Student, 12th student, Engineering graduate, Working Professional, Professor, POC">
+            </div>
+
+            <div class="cp-question">
+              <label for="fieldInput"><span class="cp-qnum">2</span> Which skills or habits interest you?</label>
+              <input id="fieldInput" type="text" list="fieldOptions" required
+                     placeholder="e.g. coding, data analysis, design, communication, teaching, nursing">
+              <p class="muted small">Technical skills, any other skill or a habit you enjoy — even a subject or class is fine. Separate several skills with commas.</p>
+            </div>
+
+            <button type="submit" class="primary-btn cp-find-btn">Show my future paths</button>
+
+            <p class="cp-chip-label">Technical skills</p>
+            <div class="cp-chips" id="quickChips">
+              <button type="button" data-field="coding">Coding</button>
+              <button type="button" data-field="data analysis">Data &amp; Analysis</button>
+              <button type="button" data-field="design">Design</button>
+              <button type="button" data-field="electronics">Electronics</button>
+              <button type="button" data-field="testing">Testing</button>
+            </div>
+
+            <p class="cp-chip-label">Other skills &amp; habits</p>
+            <div class="cp-chips">
+              <button type="button" data-field="communication">Communication</button>
+              <button type="button" data-field="teaching">Teaching</button>
+              <button type="button" data-field="marketing">Marketing</button>
+              <button type="button" data-field="accounting">Accounting</button>
+              <button type="button" data-field="nursing">Nursing</button>
+              <button type="button" data-field="leadership">Leadership</button>
+            </div>
+
+            <p class="cp-chip-label">Subjects &amp; classes</p>
+            <div class="cp-chips">
+              <button type="button" data-field="10th">10th</button>
+              <button type="button" data-field="PU">PU / 12th</button>
+              <button type="button" data-field="Engineering">Engineering</button>
+              <button type="button" data-field="Computer Science / IT">Computer Science</button>
+              <button type="button" data-field="Commerce / B.Com">Commerce</button>
+            </div>
+
+            <datalist id="roleOptions">
+              <option value="Student"></option>
+              <option value="10th student"></option>
+              <option value="12th / PU student"></option>
+              <option value="Engineering student"></option>
+              <option value="Engineering Graduate"></option>
+              <option value="Working Professional"></option>
+              <option value="Professor"></option>
+              <option value="Teacher / Faculty"></option>
+              <option value="POC / Point of Contact"></option>
+              <option value="Research Scholar"></option>
+            </datalist>
+            <datalist id="fieldOptions">
+              <option value="coding"></option>
+              <option value="programming"></option>
+              <option value="data analysis"></option>
+              <option value="design"></option>
+              <option value="electronics"></option>
+              <option value="testing"></option>
+              <option value="communication"></option>
+              <option value="teaching"></option>
+              <option value="marketing"></option>
+              <option value="accounting"></option>
+              <option value="nursing"></option>
+              <option value="leadership"></option>
+              <option value="10th"></option>
+              <option value="PU"></option>
+              <option value="12th"></option>
+              <option value="Diploma"></option>
+              <option value="Engineering"></option>
+              <option value="Computer Science / IT"></option>
+              <option value="Electronics / ECE"></option>
+              <option value="Commerce / B.Com"></option>
+              <option value="Mechanical / Civil"></option>
+              <option value="Arts / Humanities"></option>
+              <option value="BCA"></option>
+            </datalist>
+          </form>
+        </div>
+      </section>
+
+      <!-- RESULT -->
+      <div id="pathResult" class="path-result hidden">
+        <h2 id="pathResultTitle">Your future paths</h2>
+        <div id="pathCards" class="path-cards"></div>
+      </div>
+
+      <!-- COMPANIES -->
+      <div id="companyGuide" class="content-card hidden">
+        <h2>Companies you can target</h2>
+        <p id="companyGuideNote" class="muted"></p>
+        <div id="companyGuideCards" class="company-mini-grid"></div>
+      </div>
+
+      <!-- BROWSE ALL (collapsed) -->
+      <details class="content-card cp-browse" id="browseAll">
+        <summary>
+          <span>All available career paths</span>
+          <span id="browseCount" class="muted small">Loading...</span>
+        </summary>
+        <p class="muted small">Everything your administrator has added. Open a card to read its steps.</p>
+        <div id="allPaths" class="path-cards"><p class="muted">Loading paths...</p></div>
+      </details>
+    </main>
+  </div>
+
+  <script src="api.js"></script>
+  <script src="careerpath.js"></script>
+</body>
+</html>

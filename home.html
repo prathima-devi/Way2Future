@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WAY 2 FUTURE - Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="home-body">
+
+  <div class="layout">
+
+    <!-- SIDEBAR IS INJECTED BY api.js -->
+    <aside id="appSidebar" class="sidebar"></aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <!-- HOME PAGE -->
+      <section id="homePage" class="page active-page">
+
+        <h1>Welcome to Way 2 Future!</h1>
+        <p class="subtitle">
+          Discover your career. Build your skills. Achieve your dreams.
+        </p>
+
+        <form class="search-box" id="searchForm">
+          <input type="text" id="careerSearch"
+                 placeholder="Search careers, courses, skills..." required>
+          <button type="submit" class="primary-btn">Search</button>
+        </form>
+
+        <h2>Explore Your Future</h2>
+
+        <div class="feature-grid">
+
+          <div class="feature-card" onclick="window.location.href='careerpath.html'">
+            <div class="feature-icon">🧭</div>
+            <h3>Career Path</h3>
+          </div>
+
+          <div class="feature-card" onclick="window.location.href='interviewpreparation.html'">
+            <div class="feature-icon">🎤</div>
+            <h3>Interview Preparation</h3>
+          </div>
+
+          <div class="feature-card" onclick="window.location.href='companies.html'">
+            <div class="feature-icon">🏢</div>
+            <h3>Companies &amp; Vacancies</h3>
+          </div>
+
+          <div class="feature-card" onclick="openFeature('Latest Trends')">
+            <div class="feature-icon">📈</div>
+            <h3>Latest Trends</h3>
+          </div>
+
+          <div class="feature-card" onclick="openFeature('Resume Building')">
+            <div class="feature-icon">📄</div>
+            <h3>Resume Building</h3>
+          </div>
+
+          <div class="feature-card" onclick="window.location.href='doubts.html'">
+            <div class="feature-icon">💬</div>
+            <h3>Ask the Admin</h3>
+          </div>
+
+        </div>
+
+        <div id="featureDetails" class="content-card hidden">
+          <h2 id="featureTitle"></h2>
+          <p id="featureDescription"></p>
+        </div>
+
+        <div id="searchResult" class="content-card hidden">
+          <h3>Search Result</h3>
+          <p id="searchText"></p>
+        </div>
+
+        <section class="content-card home-doubt-card">
+          <h2>Have a doubt? Ask the admin</h2>
+          <p class="muted">Ask anything about careers, courses, interviews, companies or your future. Your admin will read it and reply. You will see the answer under Ask Admin.</p>
+          <form data-doubt-form class="doubt-form doubt-form-inline">
+            <label class="hidden" for="homeDoubtInput">Your question</label>
+            <textarea id="homeDoubtInput" data-doubt-input rows="2" maxlength="2000"
+                      placeholder="Write your question here..." required></textarea>
+            <button type="submit" class="primary-btn">Send to admin</button>
+          </form>
+          <p class="muted small"><a href="doubts.html">View my doubts and admin replies →</a></p>
+        </section>
+
+      </section>
+
+      <!-- PROFILE PAGE -->
+      <section id="profilePage" class="page">
+        <h1>My Profile</h1>
+        <p class="subtitle">View your details and update them whenever you like.</p>
+
+        <div class="content-card profile-card">
+          <div class="profile-avatar">👤</div>
+
+          <div class="profile-details">
+            <p><strong>User ID:</strong> <span id="profileId"></span></p>
+            <p><strong>Username:</strong> <span id="profileName"></span></p>
+            <p><strong>Email ID:</strong> <span id="profileEmail"></span></p>
+            <p><strong>Role:</strong> <span id="profileRole"></span></p>
+            <p><strong>Field of study:</strong> <span id="profileField"></span></p>
+          </div>
+
+          <div class="profile-edit">
+            <h3>Update your profile</h3>
+            <p class="muted small">Change your name, email, role or class. Leave the password box empty to keep your current password.</p>
+            <form id="profileUpdateForm" class="profile-edit-form">
+              <div>
+                <label for="editUsername">Username</label>
+                <input id="editUsername" type="text" required>
+              </div>
+              <div>
+                <label for="editEmail">Email ID</label>
+                <input id="editEmail" type="email" required>
+              </div>
+              <div>
+                <label for="editPassword">New password (optional)</label>
+                <input id="editPassword" type="password" placeholder="Minimum 6 characters"
+                       autocomplete="new-password">
+              </div>
+              <div>
+                <label for="editRole">Your role</label>
+                <input id="editRole" type="text" list="profileRoleOptions" required>
+              </div>
+              <div>
+                <label for="editField">Class / course / study level</label>
+                <input id="editField" type="text" list="profileFieldOptions">
+              </div>
+              <datalist id="profileRoleOptions">
+                <option value="Student"></option>
+                <option value="Professor"></option>
+                <option value="Teacher / Faculty"></option>
+                <option value="POC / Point of Contact"></option>
+                <option value="Working Professional"></option>
+                <option value="Engineering Graduate"></option>
+                <option value="Other"></option>
+              </datalist>
+              <datalist id="profileFieldOptions">
+                <option value="10th"></option>
+                <option value="PU / 12th"></option>
+                <option value="Engineering / B.Tech"></option>
+                <option value="Computer Science / IT"></option>
+                <option value="Commerce / B.Com"></option>
+                <option value="Nursing"></option>
+              </datalist>
+              <button type="submit" class="primary-btn">Save changes</button>
+            </form>
+            <p id="profileUpdateMessage" class="message hidden"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEARCH HISTORY PAGE -->
+      <section id="historyPage" class="page">
+        <h1>Search History</h1>
+        <p class="subtitle">Your previous searches.</p>
+
+        <div class="content-card">
+          <ul id="historyList" class="history-list"></ul>
+          <button class="secondary-btn" onclick="clearHistory()">
+            Clear Search History
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="api.js"></script>
+  <script src="doubts.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
